@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>mefendy</title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: Arial, sans-serif;
+        background: black;
+        color: #ccc;
+    }
+
+    video.bg-video {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        min-width: 100%;
+        min-height: 100%;
+        transform: translate(-50%, -50%);
+        object-fit: cover;
+        z-index: -2;
+    }
+
+    .overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.5);
+        z-index: -1;
+    }
+
+    .card {
+        width: 600px;
+        padding: 40px;
+        background: rgba(20,20,20,0.7);
+        backdrop-filter: blur(8px);
+        border-radius: 25px;
+        box-shadow: 0 0 40px rgba(0,0,0,0.7);
+        text-align: center;
+        transform-style: preserve-3d;
+        position: relative;
+        transition: transform 0.15s ease-out;
+    }
+
+    .top-text {
+        font-size: 12px;
+        color: rgba(255,255,255,0.5);
+        letter-spacing: 2px;
+        margin-bottom: 15px;
+    }
+
+    .avatar {
+        width: 110px;
+        height: 110px;
+        border-radius: 50%;
+        background: url('avatar.webp') center/cover no-repeat;
+        margin: 0 auto 15px;
+    }
+
+    h1 {
+        font-size: 26px;
+        margin: 10px 0;
+        color: #e0e0e0;
+    }
+
+    .icons {
+        margin-bottom: 20px;
+        font-size: 16px;
+        opacity: 0.6;
+    }
+
+    .text {
+        font-size: 14px;
+        color: #aaa;
+        margin-bottom: 15px;
+    }
+
+    .link {
+        color: #fff;
+        text-decoration: none;
+        border-bottom: 1px solid rgba(255,255,255,0.5);
+    }
+
+    .center-text {
+        font-size: 13px;
+        color: #bbb;
+        margin-bottom: 20px;
+    }
+
+    .ascii {
+        font-family: monospace;
+        font-size: 10px;
+        white-space: pre;
+        color: #bbb;
+        margin-bottom: 25px;
+    }
+
+    .player {
+        margin-top: 15px;
+    }
+
+    .controls {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin-bottom: 8px;
+    }
+
+    #playBtn {
+        font-size: 20px;
+        cursor: pointer;
+        color: #fff;
+    }
+
+    #volume {
+        -webkit-appearance: none;
+        width: 80px;
+        height: 4px;
+        background: rgba(255,255,255,0.3);
+        border-radius: 10px;
+    }
+
+    #volume::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        width: 10px;
+        height: 10px;
+        background: #fff;
+        border-radius: 50%;
+        cursor: pointer;
+    }
+
+    .time {
+        display: flex;
+        justify-content: space-between;
+        font-size: 12px;
+        color: #ccc;
+    }
+
+    #progress {
+        -webkit-appearance: none;
+        width: 100%;
+        height: 5px;
+        background: rgba(255,255,255,0.2);
+        border-radius: 10px;
+    }
+
+    #progress::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        width: 12px;
+        height: 12px;
+        background: #fff;
+        border-radius: 50%;
+    }
+
+    .bottom-link {
+        margin-top: 20px;
+        text-align: center;
+    }
+
+    .bottom-link a {
+        color: rgba(255,255,255,0.6);
+        text-decoration: none;
+        font-size: 12px;
+        letter-spacing: 2px;
+    }
+
+    .bottom-link a:hover {
+        color: #fff;
+    }
+</style>
+</head>
+<body>
+
+<video class="bg-video" autoplay muted loop playsinline>
+    <source src="drillru4mp4.mp4" type="video/mp4">
+</video>
+
+<div class="overlay"></div>
+
+<div class="card" id="card">
+
+    <div class="top-text">WELCOME TO MY PROFFILE</div>
+
+    <div class="avatar"></div>
+    <h1>mefendy</h1>
+
+    <div class="icons">★ ♫ ✎ ♥ ♡ ⚙ ⦿ ⦿</div>
+
+    <div class="text">
+        THANK YOU FOR BEING MY TELEGRAM CHANNEL<br>
+        <a href="https://t.me/+DXvTZX5DOpZmYjZi" target="_blank" class="link">
+            ТЫКНИ НА МЕНЯ
+        </a>
+    </div>
+
+    <div class="center-text">
+        I DONT CARE 0H)A0H4A9H3A1H)A4H9A3H1A4H0A.
+    </div>
+
+    <div class="ascii">
+      /\_/\  
+     ( o.o ) 
+      > ^ <
+    </div>
+
+    <div class="player">
+        <div class="controls">
+            <span id="playBtn">▶</span>
+            <input type="range" id="volume" min="0" max="1" step="0.01" value="1">
+        </div>
+
+        <div class="time">
+            <span id="current">00:00</span>
+            <span id="duration">00:00</span>
+        </div>
+
+        <input type="range" id="progress" value="0">
+    </div>
+
+    <div class="bottom-link">
+        <a href="https://t.me/mefendy" target="_blank">MY TELEGRAM</a>
+    </div>
+
+</div>
+
+<audio id="audio" src="tsb_opt_-_Drill_Ru_4_75438931.mp3" loop></audio>
+
+<script>
+const card = document.getElementById("card");
+
+/* 🔥 МЯГКОЕ ИСКАЖЕНИЕ */
+card.addEventListener("mousemove", (e) => {
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+
+    const rotateX = -(y - centerY) / 40;
+    const rotateY = (x - centerX) / 40;
+
+    card.style.transform = `
+        perspective(800px)
+        rotateX(${rotateX}deg)
+        rotateY(${rotateY}deg)
+        scale(1.02)
+    `;
+});
+
+card.addEventListener("mouseleave", () => {
+    card.style.transform = "rotateX(0) rotateY(0)";
+});
+
+/* 🎵 ПЛЕЕР */
+const audio = document.getElementById("audio");
+const playBtn = document.getElementById("playBtn");
+const progress = document.getElementById("progress");
+const volume = document.getElementById("volume");
+const current = document.getElementById("current");
+const duration = document.getElementById("duration");
+
+playBtn.onclick = () => {
+    if (audio.paused) {
+        audio.play();
+        playBtn.textContent = "⏸";
+    } else {
+        audio.pause();
+        playBtn.textContent = "▶";
+    }
+};
+
+volume.oninput = () => audio.volume = volume.value;
+
+audio.addEventListener("loadedmetadata", () => {
+    duration.textContent = formatTime(audio.duration);
+});
+
+audio.addEventListener("timeupdate", () => {
+    progress.value = (audio.currentTime / audio.duration) * 100;
+    current.textContent = formatTime(audio.currentTime);
+});
+
+progress.oninput = () => {
+    audio.currentTime = (progress.value / 100) * audio.duration;
+};
+
+function formatTime(time) {
+    const min = Math.floor(time / 60);
+    const sec = Math.floor(time % 60).toString().padStart(2, "0");
+    return `${min}:${sec}`;
+}
+</script>
+
+</body>
+</html>
